@@ -1,6 +1,17 @@
 <template>
   <q-page class="q-pa-md">
-    <h1 class="text-h5">Detalji životinje</h1>
-    <p>Ovdje će biti prikazani osnovni podaci i opis odabrane životinje. Korisnici će moći vidjeti dob, vrstu i posebne napomene prije udomljavanja.</p>
+
+    <h1>Detalji životinje</h1>
+
+    <p>ID životinje: {{ route.params.id }}</p>
+
   </q-page>
 </template>
+
+<script setup>
+
+import { useRoute } from 'vue-router'
+
+const route = useRoute()
+
+</script>
