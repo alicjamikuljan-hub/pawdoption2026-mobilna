@@ -6,7 +6,10 @@ const routes = [
       { path: '', component: () => import('pages/HomePage.vue') },
       { path: 'prijava', component: () => import('pages/LoginPage.vue') },
       { path: 'registracija', component: () => import('pages/RegisterPage.vue') },
-      { path: 'opazanja', component: () => import('pages/ObservationsPage.vue') },
+      {
+  path: 'zivotinje-za-udomljavanje',
+  component: () => import('pages/ObservationsPage.vue')
+},
       { path: 'zivotinja/:id', component: () => import('pages/AnimalDetailsPage.vue') },
       { path: 'zahtjev-za-udomljavanje', component: () => import('pages/AdoptionRequestPage.vue') },
       { path: 'o-nama', component: () => import('pages/AboutShelterPage.vue') },
