@@ -1,7 +1,11 @@
 <template>
   <q-page class="q-pa-lg" v-if="currentUser">
     <div class="text-h5 q-mb-sm">Korisnički profil</div>
+    <p>Dobro došli: {{ currentUser.ime }}!</p>
     <p>Prijavljeni ste kao: {{ currentUser.ime }} {{ currentUser.prezime }}</p>
+    <p>Prijavljeni ste sa email-om: {{ currentUser.email }} </p>
+    <p>Vaš grad je: {{ currentUser.grad }} </p>
+
     <q-form @submit="spremi" class="q-gutter-md" style="max-width: 420px">
       <q-input v-model="ime" label="Ime" outlined
         :rules="[v => !!v.trim() || 'Unesite ime']" />
@@ -9,6 +13,8 @@
         :rules="[v => !!v.trim() || 'Unesite prezime']" />
       <q-input v-model="email" label="E-adresa" type="email" outlined
         :rules="[v => /.+@.+\..+/.test(v) || 'Unesite valjanu e-adresu']" />
+        <q-input v-model="grad" label="Grad" outlined
+        :rules="[v => !!v.trim() || 'Unesite grad']" />
       <q-banner v-if="poruka" class="bg-grey-3 text-dark">{{ poruka }}</q-banner>
       <q-btn type="submit" label="Spremi promjene" color="dark" />
       <q-btn label="Odjava" outline color="dark" @click="odjavi" />
@@ -24,11 +30,12 @@ const router = useRouter();
 const ime = ref(currentUser.value?.ime || '');
 const prezime = ref(currentUser.value?.prezime || '');
 const email = ref(currentUser.value?.email || '');
+const grad = ref(currentUser.value?.grad || '');
 const poruka = ref('');
  
 function spremi() {
   try {
-    updateProfile(ime.value, prezime.value, email.value);
+    updateProfile(ime.value, prezime.value, email.value, grad.value);
     poruka.value = 'Promjene su spremljene.';
   } catch (e) {
     poruka.value = e.message;

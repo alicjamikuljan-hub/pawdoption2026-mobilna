@@ -8,6 +8,8 @@
         :rules="[v => !!v.trim() || 'Unesite prezime']" />
       <q-input v-model="email" label="E-adresa" type="email" outlined
         :rules="[v => /.+@.+\..+/.test(v) || 'Unesite valjanu e-adresu']" />
+        <q-input v-model="grad" label="Grad" outlined
+       :rules="[v => !!v.trim() || 'Unesite grad']" />
       <q-input v-model="lozinka" label="Lozinka" type="password" outlined
         :rules="[v => v.length >= 6 || 'Najmanje 6 znakova']" />
       <q-input v-model="potvrda" label="Ponovite lozinku" type="password" outlined
@@ -28,12 +30,14 @@ const prezime = ref('');
 const email = ref('');
 const lozinka = ref('');
 const potvrda = ref('');
+const grad = ref('');
 const greska = ref('');
+
  
 function registriraj() {
   greska.value = '';
   try {
-    register(ime.value, prezime.value, email.value, lozinka.value);
+    register(ime.value, prezime.value, email.value, lozinka.value, grad.value);
     router.push('/profil');
   } catch (e) {
     greska.value = e.message;
