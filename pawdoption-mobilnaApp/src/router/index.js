@@ -1,3 +1,5 @@
+import { currentUser } from '../services/auth';
+
 import { defineRouter } from '#q-app'
 
 import {
@@ -24,6 +26,17 @@ export default defineRouter(function () {
       import.meta.env.QUASAR_VUE_ROUTER_BASE
     )
   })
+
+  Router.beforeEach((to) => {
+  const protectedPage = to.matched.some(
+    record => record.meta.requiresAuth
+  );
+  if (protectedPage && !currentUser.value) {
+    return { path: '/prijava', query: { redirect: to.fullPath } };
+  }
+  return true;
+});
+
 
   return Router
 })
